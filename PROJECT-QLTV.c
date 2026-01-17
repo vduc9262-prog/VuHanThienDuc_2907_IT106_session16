@@ -54,45 +54,9 @@ Book books[MAX] = {
     {33, "Thay do",                                  "Nguyen Nhat Anh",        2018, 17},
     {34, "Tuoi tho du doi",                          "Nguyen Nhat Anh",        2010, 20},
     {35, "The Little Prince",                        "Antoine de Saint-Exupery", 1943, 25},
-    {36, "Introduction  (CLRS)",                     "Thomas H. Cormen",       2022, 10}
+    {36, "Introduction  (CLRS)",                     "Thomas H. Cormen",       2022, 10},
+    {37, "Introduction  (CLRS)",                     "Thomas H. Cormen",       2022, 10}
 };
-
- Book listBook[MAX]={{1,"To Kill a Mockingbird","Harper Lee",1960,3},
-                  {2,"Pride and Prejudice","Jane Austen",1913,5},
-                  {3,"The Great Gatsby","F. Scott Fitzgerald",1925,4},
-                  {4,"One Hundred Years of Solitude","Gabriel Garcia Marquez",1967,1},
-                  {5,"The Catcher in the Rye","J.D. Salinger",1951,7},
-                  {6,"The Hobbit","J.R.R. Tolkien",1937,4},
-                  {7,"The Alchemist","Paulo Coelho",1988,5},
-                  {8,"Crime and Punishment","Fyodor Dostoevsky",1966,2},
-                  {9,"The Old Man and the Sea","Ernest Hemingway",1952,1},
-                  {10,"War and Peace","Leo Tolstoy",1969,6},
-                  {11,"Brave New World","Aldous Huxley",1932,3},
-                  {12,"The Lord of the Rings","J.R.R. Tolkien",1954,8},
-                  {13,"Jane Eyre","Charlotte Bronte",1947,5},
-                  {14,"Wuthering Heights","Emily Bronte",1947,3},
-                  {15,"The Brothers Karamazov","Fyodor Dostoevsky",1980,1},
-                  {16,"Les Miserables","Victor Hugo",1962,5},
-                  {17,"Don Quixote","Miguel de Cervantes",1905,7},
-                  {18,"Fahrenheit 451","Ray Bradbury",1953,2},
-                  {19,"The Divine Comedy","Dante Alighieri",1999,8},
-                  {20,"Anna Karenina","Leo Tolstoy",1977,2},
-                  {21,"The Grapes of Wrath","John Steinbeck",1939,5},
-                  {22,"The Odyssey","Homer",2000,1},
-                  {23,"Moby-Dick","Herman Melville",1951,9},
-                  {24,"Hamlet","William Shakespeare",2003,7},
-                  {25,"The Iliad","Homer",1970,3},
-                  {26,"Great Expectations","Charles Dickens",1961,2},
-                  {27,"The Kite Runner","Khaled Hosseini",2003,1},
-                  {28,"Life of Pi","Yann Martel",2001,5},
-                  {29,"Beloved","Toni Morrison",1987,3},
-                  {30,"Catch-22","Joseph Heller",1961,5},
-                  {31,"Dracula","Bram Stoker",1997,6},
-                  {32,"Frankenstein","Frankenstein",1918,1},
-                  {33,"The Sound and the Fury","William Faulkner",1929,8},
-                  {34,"Slaughterhouse-Five","Kurt Vonnegut",1969,6},
-                  {35,"The Picture of Dorian Gray","Oscar Wilde",1990,2}
-    };
     
 typedef struct {
     int borrowId;
@@ -136,14 +100,15 @@ Borrow borrows[MAX_BORROW] = {
 
 };
 
-Book books[MAX];
-Borrow borrows[MAX_BORROW];
 
-int bookCount = 36;
+int bookCount = 37;
 int bookIdCounter = 1;
 int borrowCount = 30;
 int borrowIdCounter = 31;
 int page = 1;
+      
+
+
 
 void addBook() {
     if (bookCount >= MAX) {
@@ -160,7 +125,7 @@ void addBook() {
         fgets(b.title, 50, stdin);
         b.title[strcspn(b.title, "\n")] = '\0';
 
-        if (strlen(b.title) == 0) {
+        if (strlen(b.title) == 0 ) {
             printf("Loi: Khong duoc de trong!\n");
             continue;
         }
@@ -472,7 +437,7 @@ void displayBooksWithPaging() {
             for(int i= (page-1)*BOOKS_PER_PAGE;i<page*BOOKS_PER_PAGE;i++){
 
                 if(i<bookCount){
-                    printf("\n|%-15d|%-30s|%-15d|%-20s|%-20d|\n",listBook[i].bookId,listBook[i].title,listBook[i].publishYear,listBook[i].author,listBook[i].quantity);
+                    printf("\n|%-15d|%-30s|%-15d|%-20s|%-20d|\n",books[i].bookId,books[i].title,books[i].publishYear,books[i].author,books[i].quantity);
                     for(int i=1;i<=106;i++){
                         printf("-");
                     }
@@ -620,9 +585,9 @@ void searchBook(){
     }
 
     system("cls");
-    printf("================ KET QUA TIM KIEM: \"%s\" ================\n\n", keyword);
+    printf("================ KET QUA TIM KIEM: \"%s\" =========================\n\n", keyword);
     printf("%-6s %-35s %-20s %-10s %s\n", "ID", "Tieu de", "Tac gia", "Nam XB", "SL");
-    printf("---------------------------------------------------------------------\n");
+    printf("----------------------------------------------------------------------------\n");
 
     for (int i = 0; i < bookCount; i++) {
         char titleLower[50];
@@ -645,7 +610,7 @@ void searchBook(){
     }
 
     if (!found) {
-        printf("     Khong tim thay sach nao chua \"%s\" !\n", keyword);
+        printf("   Khong tim thay sach nao chua \"%s\" !\n", keyword);
     }
 
     printf("Nhan Enter de quay lai menu...");
